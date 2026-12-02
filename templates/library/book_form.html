@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block title %}{{ page_title }} | ShelfShare{% endblock %}
+{% block content %}<section class="form-page"><p class="eyebrow">YOUR COMMUNITY SHELF</p><h1>{{ page_title }}</h1><p class="muted">Fields marked required must be completed. ISBN-10 and ISBN-13 are supported.</p><form method="post" class="stack-form form-panel">{% csrf_token %}{{ form.as_p }}<div class="action-row"><button class="btn primary" type="submit">Save listing</button><a class="btn secondary" href="{% url 'catalog' %}">Cancel</a></div></form></section>{% endblock %}

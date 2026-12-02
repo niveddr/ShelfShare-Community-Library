@@ -1,0 +1,29 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}ShelfShare | Community Library{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="{% url 'home' %}"><span class="brand-mark">S</span> ShelfShare</a>
+  <nav>
+    <a href="{% url 'home' %}">Home</a><a href="{% url 'catalog' %}">Explore books</a>
+    {% if user.is_authenticated %}
+      <a href="{% url 'book_create' %}">List a book</a><a href="{% url 'dashboard' %}">My portal</a>
+      <a href="{% url 'my_requests' %}">Requests</a>
+      <a class="profile-nav" href="{% url 'profile_edit' %}">{% if user.profile.avatar %}<img src="{{ user.profile.avatar.url }}" alt="Avatar">{% else %}<span class="nav-avatar">{{ user.username|first|upper }}</span>{% endif %} {{ user.username }}</a>
+      <form class="inline-form" method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="nav-button" type="submit">Log out</button></form>
+    {% else %}
+      <a href="{% url 'login' %}">Log in</a><a class="nav-cta" href="{% url 'signup' %}">Join hub</a>
+    {% endif %}
+  </nav>
+</header>
+<main class="main-wrap">
+  {% if messages %}<div class="messages">{% for message in messages %}<div class="message {{ message.tags }}">{{ message }}</div>{% endfor %}</div>{% endif %}
+  {% block content %}{% endblock %}
+</main>
+<footer class="footer"><div><strong>ShelfShare</strong><span>Share knowledge. Grow together.</span></div><p>Community Academic Book &amp; Study Resource Exchange</p></footer>
+</body></html>

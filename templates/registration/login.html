@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}Log in | ShelfShare{% endblock %}
+{% block content %}<section class="auth-card"><p class="eyebrow">WELCOME BACK</p><h1>Log in to ShelfShare</h1><p class="muted">Continue sharing knowledge with your community.</p>
+<form method="post" class="stack-form">{% csrf_token %}{{ form.as_p }}<button class="btn primary full" type="submit">Log in</button></form>
+<p class="form-foot">New to the hub? <a href="{% url 'signup' %}">Create an account</a></p></section>{% endblock %}
